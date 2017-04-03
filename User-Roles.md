@@ -70,6 +70,10 @@ class User extends Authenticatable implements HasRoleContract
 
 First we need to create the seeder file using ````php artisan````.
 
+````
+    php artisan make:seeder UserRolesSeeder
+````
+
 ### Define roles in seeder file
 
 In the seeder file we created above, which should be located at ````database\seeds\UserRolesSeeder.php````, we will define the roles in the ````run```` method.
