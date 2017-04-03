@@ -66,6 +66,29 @@ Route::get('auth/azure', ['as' => 'auth/azure', 'uses' => 'Auth\LoginController@
 Route::get('auth/azure/callback', ['as' => 'auth/azure/callback', 'uses' => 'Auth\LoginController@handleProviderCallback']);
 ````
 
+## User
+
+> app/User.php
+````
+    protected $fillable = [
+        'name', 'email', 'azure_id',
+    ];
+````
+
+## Event Listener
+> app/Providers/EventServiceProvider.php
+````php
+      protected $listen = [
+        \SocialiteProviders\Manager\SocialiteWasCalled::class => [
+            'SocialiteProviders\Azure\AzureExtendSocialite@handle',
+        ],
+      ];
+````
+
+## LoginController
+
+
+
 ## other steps
 
 > LoginController.php
