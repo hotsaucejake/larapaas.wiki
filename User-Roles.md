@@ -90,6 +90,11 @@ In the seeder file we created above, which should be located at ````database\see
             'name' => 'Member',
             'slug' => 'member',
          ]);
+
+         \HttpOz\Roles\Models\Role::create([
+            'name' => 'Deactivated',
+            'slug' => 'deactivated',
+         ]);
 ````
 
 ### Seeding the created Roles
