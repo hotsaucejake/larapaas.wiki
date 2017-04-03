@@ -75,6 +75,10 @@ Also, add the Socialite facade to the aliases array in your app configuration fi
     }
 ````
 
+````
+php artisan migrate
+````
+
 ### Routes
  
 > routes/web.php
