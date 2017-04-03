@@ -196,3 +196,8 @@ class LoginController extends Controller
 
 }
 ````
+
+## Edit Login Links
+> resources/views/welcome.blade.php
+
+Remove 'Register' link.  Change 'Login' link to ````auth/azure````.
