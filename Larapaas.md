@@ -1,0 +1,49 @@
+## Install Laravel
+
+````
+composer create-project --prefer-dist laravel/laravel .
+````
+
+Creates a new Laravel project in the current folder
+
+## Generate Authentication Scaffolding
+
+````
+php artisan make:auth
+````
+
+````
+composer require laravel/socialite
+composer require socialiteproviders/microsoft-azure
+````
+> config/app.php
+````
+'providers' => [
+    // a whole bunch of providers
+    // remove 'Laravel\Socialite\SocialiteServiceProvider',
+    \SocialiteProviders\Manager\ServiceProvider::class, // add
+];
+````
+
+Also, add the Socialite facade to the aliases array in your app configuration file:
+````
+'aliases' => [
+    // a whole bunch of aliases
+    'Socialite' => Laravel\Socialite\Facades\Socialite::class, // add
+];
+
+````
+
+## Routes
+ 
+> routes/web.php
+````
+Route::get('auth/azure', ['as' => 'auth/azure', 'uses' => 'Auth\LoginController@redirectToProvider']);
+Route::get('auth/azure/callback', ['as' => 'auth/azure/callback', 'uses' => 'Auth\LoginController@handleProviderCallback']);
+````
+
+## other steps
+
+> LoginController.php
+
+> EventServiceProvider.php
