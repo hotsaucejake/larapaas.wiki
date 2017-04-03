@@ -32,3 +32,18 @@ We need to be able to restrict what emails can login with this service.  Current
 ````
 
 > app/Providers/AppServiceProvider.php
+````php
+    /**
+     * Bootstrap any application services.
+     *
+     * @return void
+     */
+    public function boot()
+    {
+         // allow registration from particular domains
+         \Validator::extend('email_domain', function($attribute, $value, $parameters, $validator) {
+              $allowedEmailDomains = ['corus360.com', 'resqdr.com'];
+              return in_array( explode('@', $parameters[0])[1] , $allowedEmailDomains);
+         });
+    }
+````
