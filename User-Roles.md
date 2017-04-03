@@ -1,8 +1,6 @@
-## Roles
-
 https://httpoz.github.io/roles/
 
-### Composer
+## Composer
 
 Run this command inside your terminal to add the package into your project.
 
@@ -11,9 +9,9 @@ composer require httpoz/roles
 composer update
 ````
 
-### Configuration
+## Configuration
 
-#### Register the Roles Service Provider
+### Register the Roles Service Provider
 
 Add the package to your application service providers in ````config/app.php```` file.
 
@@ -35,7 +33,7 @@ Add the package to your application service providers in ````config/app.php```` 
 ],
 ````
 
-#### Publish Config File And Migrations
+### Publish Config File And Migrations
 
 Optimize Application
 
@@ -69,11 +67,11 @@ class User extends Authenticatable implements HasRoleContract
 ````
 
 
-### Creating Roles
+## Creating Roles
 
 First we need to create the seeder file using ````php artisan````.
 
-#### Define roles in seeder file
+### Define roles in seeder file
 
 In the seeder file we created above, which should be located at ````database\seeds\UserRolesSeeder.php````, we will define the roles in the ````run```` method.
 
@@ -94,7 +92,7 @@ In the seeder file we created above, which should be located at ````database\see
          ]);
 ````
 
-#### Seeding the created Roles
+### Seeding the created Roles
 
 To be able to call the UserRolesSeeder when we run ````php artisan db:seed```` we need to add it to the run method in the ````database\seeds\DatabaseSeeder.php```` file.
 
@@ -108,7 +106,7 @@ When we run db:seed in php artisan the roles will be created in the database.
     php artisan db:seed
 ````
 
-### Middleware
+## Middleware
 
 This package comes with ````VerifyRole```` and ````VerifyGroup```` middleware. You must add them inside your ````app/Http/Kernel.php```` file.
 
